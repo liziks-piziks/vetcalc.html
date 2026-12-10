@@ -37,6 +37,7 @@ textarea{min-height:70px;resize:vertical;font-size:14px;font-weight:normal}
 <button id="tabBtn3" onclick="openTab(3)">ИПС</button>
 <button id="tabBtn4" onclick="openTab(4)">Электролиты</button>
 <button id="tabBtn5" onclick="openTab(5)">Ушные капли</button>
+<button id="tabBtn6" onclick="openTab(6)">Антибиотики и т.д.</button>
 </div>
 
 <div id="page1" class="tab-page active">
@@ -110,10 +111,24 @@ textarea{min-height:70px;resize:vertical;font-size:14px;font-weight:normal}
 <button id="uAdd" type="button" style="margin-top:10px;padding:10px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer">+ добавить компонент</button>
 <div class="result" id="res5">Укажите объём — расчёт автоматический.</div>
 </div>
+
+<div id="page6" class="tab-page">
+<label>Препарат
+<span class="cb-wrap"><input id="aDrugInput" type="text" placeholder="Клик — весь список; начни печатать — фильтр" autocomplete="off"><div id="aDrugList" class="cb-list"></div></span>
+</label>
+<div class="grid">
+<label>Масса тела, кг<input id="aWeight" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Например, 20"></label>
+<label>Доза, мг/кг<input id="aDose" type="number" min="0" step="0.1" inputmode="decimal"></label>
+<label>Содержимое ампулы, мг<input id="aAmp" type="number" min="0" step="1" inputmode="decimal" title="мг сухого вещества в одной ампуле"></label>
+<label>Разведение, мл<input id="aDil" type="number" min="0" step="0.5" inputmode="decimal" title="сколько мл NaCl наливаем в ампулу"></label>
+</div>
+<label>Примечание<textarea id="aNote" readonly></textarea></label>
+<div class="result" id="res6">Выберите препарат и введите массу.</div>
+</div>
 </main>
 
 <script>
-function openTab(n){for(let i=1;i<=5;i++){document.getElementById('page'+i).classList.toggle('active',i===n);document.getElementById('tabBtn'+i).classList.toggle('active',i===n);}}
+function openTab(n){for(let i=1;i<=6;i++){document.getElementById('page'+i).classList.toggle('active',i===n);document.getElementById('tabBtn'+i).classList.toggle('active',i===n);}}
 function r1(x){return Math.round(x*10)/10}
 function r2(x){return Math.round(x*100)/100}
 function fmtVol(v){return v<1?v.toFixed(3):v.toFixed(2)}
@@ -190,7 +205,7 @@ const bolusDrugs=[
 {name:'Трилостан (Веторил) 30 мг',dog:2,cat:null,unit:'mg/kg',conc:30,form:'tab',note:'Собаки: 1–2 мг/кг 1–2 раза в сутки с едой.'},
 {name:'Трилостан (Веторил) 30 мг',dog:null,cat:10,unit:'mg (fixed)',conc:30,form:'tab',note:'Кошки: 10–30 мг на кошку 1–2 раза в сутки с едой.'},
 {name:'Урсофальк 250 мг (50 мг/мл)',dog:10,cat:10,unit:'mg/kg',conc:50,form:'inj',note:'Собаки, кошки: 10–15 мг/кг 1 раз в сутки (или разделить на 2 приёма) с едой.'},
-{name:'Фамотидин (квамател) 20 мг',dog:0.5,cat:0.5,unit:'mg/kg',conc:20,form:'tab',note:'0.5–1 мг/кг, 1–2 раза в сутки. За 20 мин. до еды.'},
+{name:'Фамотидин (квамател) 20 мг',dog:1,cat:1,unit:'mg/kg',conc:20,form:'tab',note:'1 мг/кг, 1–2 раза в сутки. За 20 мин. до еды.'},
 {name:'Ипакитине (хитозан) порошок',dog:null,cat:null,unit:'mg/kg',conc:1000,form:'tab',note:'1 г/кг с едой, 2 раза в сутки.'},
 {name:'Хлорамбуцил (лейкеран) 2 мг',dog:0.1,cat:null,unit:'mg/kg',conc:2,form:'tab',note:'Собаки: лимфома - 2-6 мг/м2, каждые 24-48 ч. Пемфигус - 0,1-0,2 мг/кг, сначала каждые 24 ч., после появ. эффекта, каждые 48 ч. Другие аутоиммунные заболевания - 1-2 мг/м2.'},
 {name:'Хлорамбуцил (лейкеран) 2 мг',dog:null,cat:2,unit:'mg/kg',conc:2,form:'tab',note:'Кошки: аутоиммунные заболевания - для кошек больше 4 кг - 2 мг, каждые 48 ч. до 4 нед., затем снизить дозу; для кошек меньше 4 кг - 2 мг с интервалом 72 ч. Пемфигус - 0,1-0,2 мг/кг, каждые 24 ч, затем увеличить интервал при наличии улучшений.'},
@@ -238,7 +253,6 @@ const bolusDrugs=[
 {name:'Метоклопрамид 5 мг',dog:0.5,cat:0.5,unit:'mg/kg',conc:5,form:'inj',note:'0.5–1 мг/кг, каждые 6-8 ч.'},
 {name:'Ондансетрон 2 мг/мл ',dog:0.5,cat:0.5,unit:'mg/kg',conc:2,form:'inj',note:'0.5–1 мг/кг, каждые 8-12 ч.'},
 {name:'Маропитант (Фалена) 10 мг/мл',dog:1,cat:1,unit:'mg/kg',conc:10,form:'inj',note:'1 мг/кг п/к или в/в 1 р/сут.'},
-{name:'Омепразол 40 мг',dog:0.5,cat:0.5,unit:'mg/kg',conc:20,form:'inj',note:'Собаки, кошки: 0.5–1 мг/кг, 1 раз в сутки.'},
 {name:'Амантадин 100 мг',dog:3,cat:1,unit:'mg/kg',conc:100,form:'tab',note:'Собаки: 3–5 мг/кг, каждые 24 ч. Кошки: 1-4 мг/кг, каждые 24 ч.'},
 {name:'Феррум лек 50 мг/мл',dog:10,cat:10,unit:'mg/kg',conc:50,form:'inj',note:'Собаки: 10-20 мг/кг в/м. Кошки: 10 мг/кг 1 раз в 4 недели.'},
 ];
@@ -420,6 +434,33 @@ res5.innerHTML=out;
 uAdd.addEventListener('click',()=>{uRecipe.push({name:'Новый компонент',base:1,diluent:false,inc:true});renderU();calcU()});
 uVol.addEventListener('input',calcU);
 renderU();calcU();
+
+/* ===== ВКЛАДКА 6: Антибиотики и т.д. ===== */
+const ampDrugs=[
+{name:'Амклав 1000+200 мг',amp:1200,dil:5,dose:15,note:'Собаки, кошки: 12.5–15 мг/кг в/в каждые 12 ч. Содержимое ампулы развести в 5 мл NaCl 0.9%.'},
+{name:'Фамотидин 20 мг (Квамател)',amp:20,dil:5,dose:1,note:'Собаки, кошки: 0.5–1 мг/кг в/в, в/м, п/к каждые 12–24 ч. Ампулу развести в 5 мл NaCl 0.9%.'},
+{name:'Омепразол 40 мг (Омез)',amp:40,dil:5,dose:1,note:'Собаки, кошки: 1 мг/кг в/в каждые 12 ч. Ампулу развести в 5 мл NaCl 0.9%.'}
+];
+const aDrugInput=document.getElementById('aDrugInput'),aDrugList=document.getElementById('aDrugList'),aWeight=document.getElementById('aWeight'),aDose=document.getElementById('aDose'),aAmp=document.getElementById('aAmp'),aDil=document.getElementById('aDil'),aNote=document.getElementById('aNote'),res6=document.getElementById('res6');
+let aCur=0;
+function renderAList(){const q=aDrugInput.value.toLowerCase().trim();aDrugList.innerHTML='';ampDrugs.forEach((d,i)=>{if(q&&(d.name+' '+d.note).toLowerCase().indexOf(q)<0)return;const div=document.createElement('div');div.className='cb-item';div.dataset.i=i;div.textContent=d.name;aDrugList.appendChild(div)});if(!aDrugList.children.length){const div=document.createElement('div');div.className='cb-item';div.textContent='— ничего не найдено —';aDrugList.appendChild(div)}aDrugList.classList.add('open')}
+function selectA(i){aCur=i;aDrugInput.value=ampDrugs[i].name;aDrugList.classList.remove('open');aSet()}
+aDrugInput.addEventListener('focus',()=>{aDrugInput.select();renderAList()});
+aDrugInput.addEventListener('input',renderAList);
+aDrugInput.addEventListener('blur',()=>setTimeout(()=>aDrugList.classList.remove('open'),120));
+aDrugList.addEventListener('mousedown',e=>{const t=e.target.closest('.cb-item');if(t&&t.dataset.i!==undefined){e.preventDefault();selectA(Number(t.dataset.i))}});
+aDrugList.addEventListener('mouseover',e=>{aDrugList.querySelectorAll('.cb-item.hl').forEach(el=>el.classList.remove('hl'));const t=e.target.closest('.cb-item');if(t)t.classList.add('hl')});
+aDrugInput.addEventListener('keydown',e=>{const items=aDrugList.querySelectorAll('.cb-item[data-i]');if(e.key==='Escape'){aDrugList.classList.remove('open');return}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!aDrugList.classList.contains('open'))renderAList();let idx=-1;items.forEach((el,j)=>{if(el.classList.contains('hl'))idx=j});let n=idx+(e.key==='ArrowDown'?1:-1);if(n<0)n=items.length-1;if(n>=items.length)n=0;if(items[n]){aDrugList.querySelectorAll('.cb-item.hl').forEach(el=>el.classList.remove('hl'));items[n].classList.add('hl');items[n].scrollIntoView({block:'nearest'})}return}if(e.key==='Enter'){e.preventDefault();const hl=aDrugList.querySelector('.cb-item.hl');if(hl&&hl.dataset.i!==undefined){selectA(Number(hl.dataset.i))}else if(items.length){selectA(Number(items[0].dataset.i))}}});
+function aSet(){const d=ampDrugs[aCur];if(!d){aNote.value='';res6.textContent='Препарат не выбран.';return}aDose.value=d.dose;aAmp.value=d.amp;aDil.value=d.dil;aNote.value=d.note||'';aCalc()}
+function aCalc(){const d=ampDrugs[aCur];if(!d){res6.textContent='Препарат не выбран.';return}const kg=Number(aWeight.value),dose=Number(aDose.value),amp=Number(aAmp.value),dil=Number(aDil.value);
+if(!kg||kg<=0){res6.textContent='Введите массу тела.';return}
+if(!dose||dose<=0){res6.textContent='Введите дозу, мг/кг.';return}
+if(!amp||amp<=0){res6.textContent='Введите содержимое ампулы, мг.';return}
+if(!dil||dil<=0){res6.textContent='Введите объём разведения, мл.';return}
+const conc=amp/dil,totalMg=dose*kg,volMl=totalMg/conc,ampCount=totalMg/amp;
+res6.innerHTML='Концентрация рабочего раствора: <b>'+r2(conc)+' мг/мл</b> ('+amp+' мг / '+dil+' мл)<br>Доза пациенту: <b>'+r2(totalMg)+' мг</b> ('+dose+' × '+kg+' кг)<br>Ввести рабочего раствора: <b>'+fmtVol(volMl)+' мл</b><br>Расход ампулы: <b>'+r2(ampCount)+'</b> шт (вскрыть '+Math.ceil(ampCount)+')';}
+[aWeight,aDose,aAmp,aDil].forEach(el=>{el.addEventListener('input',aCalc);el.addEventListener('change',aCalc)});
+selectA(0);
 </script>
 </body>
 </html>
