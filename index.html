@@ -458,7 +458,7 @@ if(!dose||dose<=0){res6.textContent='Введите дозу, мг/кг.';return
 if(!amp||amp<=0){res6.textContent='Введите содержимое ампулы, мг.';return}
 if(!dil||dil<=0){res6.textContent='Введите объём разведения, мл.';return}
 const conc=amp/dil,totalMg=dose*kg,volMl=totalMg/conc,ampCount=totalMg/amp;
-res6.innerHTML='Концентрация рабочего раствора: <b>'+r2(conc)+' мг/мл</b> ('+amp+' мг / '+dil+' мл)<br>Доза пациенту: <b>'+r2(totalMg)+' мг</b> ('+dose+' × '+kg+' кг)<br>Ввести рабочего раствора: <b>'+fmtVol(volMl)+' мл</b><br>Расход ампулы: <b>'+r2(ampCount)+'</b> шт (вскрыть '+Math.ceil(ampCount)+')';}
+res6.innerHTML='Концентрация рабочего раствора: <b>'+r2(conc)+' мг/мл</b> ('+amp+' мг / '+dil+' мл)<br>Доза пациенту: <b>'+r2(totalMg)+' мг</b> ('+dose+' × '+kg+' кг)<br>Ввести рабочего раствора: <b>'+fmtVol(volMl)+' мл</b><br>Расход ампулы: <b>'+r2(ampCount)';}
 [aWeight,aDose,aAmp,aDil].forEach(el=>{el.addEventListener('input',aCalc);el.addEventListener('change',aCalc)});
 selectA(0);
 </script>
